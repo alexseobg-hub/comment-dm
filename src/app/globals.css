@@ -1,0 +1,26 @@
+:root { --fg:#1a1a1a; --muted:#666; --line:#e4e4e4; --accent:#2f5bea; --bg:#fafafa; --ok:#1d8a4b; --err:#c0392b; }
+* { box-sizing: border-box; }
+body { margin:0; font:15px/1.5 system-ui, sans-serif; color:var(--fg); background:var(--bg); }
+main { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; }
+nav { display:flex; gap:16px; align-items:center; border-bottom:1px solid var(--line); padding:12px 16px; background:#fff; }
+nav a { color:var(--fg); text-decoration:none; } nav a:hover { color:var(--accent); }
+nav .spacer { flex:1; }
+h1 { font-size:22px; margin:0 0 16px; } h2 { font-size:17px; margin:28px 0 10px; }
+table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; font-size:14px; }
+th { color:var(--muted); font-weight:500; }
+.card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; }
+.stat b { display:block; font-size:24px; } .stat span { color:var(--muted); font-size:13px; }
+form.stack { display:grid; gap:14px; max-width:640px; }
+label { display:grid; gap:4px; font-weight:500; } label small { font-weight:400; color:var(--muted); }
+input[type=text], input[type=password], input[type=url], textarea, select { font:inherit; padding:8px 10px; border:1px solid #ccc; border-radius:6px; width:100%; background:#fff; }
+textarea { min-height:90px; }
+.checks { display:flex; gap:16px; } .checks label { display:flex; gap:6px; font-weight:400; align-items:center; }
+button, .btn { font:inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; text-decoration:none; display:inline-block; }
+button.ghost, .btn.ghost { background:#fff; color:var(--accent); }
+button.danger { background:#fff; color:var(--err); border-color:var(--err); }
+.row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.tag { font-size:12px; padding:2px 8px; border-radius:99px; background:#eef; color:#334; }
+.s-sent { color:var(--ok); } .s-error { color:var(--err); }
+.muted { color:var(--muted); } .err { color:var(--err); }
