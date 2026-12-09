@@ -17,14 +17,21 @@ export function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const raw = await req.text();
   if (!verifySignature(raw, req.headers.get("x-hub-signature-256"))) {
+    console.warn("[meta] bad signature: check META_APP_SECRET");
     return new Response("bad signature", { status: 401 });
   }
-  const events = parseMetaEvents(JSON.parse(raw));
+  const body = JSON.parse(raw);
+  const events = parseMetaEvents(body);
+  const fields = (body.entry ?? []).flatMap((e: { changes?: { field: string; value?: { item?: string; verb?: string } }[] }) =>
+    (e.changes ?? []).map((c) => `${c.field}:${c.value?.item ?? ""}:${c.value?.verb ?? ""}`),
+  );
+  console.log(`[meta] object=${body.object} changes=${fields.join(",") || "none"} comments=${events.length}`);
   // Answer Meta at once; do the work after the response.
   after(async () => {
     for (const e of events) {
       try {
-        await handleComment(e);
+        const result = await handleComment(e);
+        console.log(`[meta] ${e.platform} comment ${e.commentId} from ${e.userId ?? "?"}: ${result}`);
       } catch (err) {
         console.error("handleComment failed", e.commentId, err);
       }
